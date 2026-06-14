@@ -1,0 +1,40 @@
+project:
+  name: SuperKart Sales Forecast
+  random_state: 42
+
+data:
+  raw_file: data/SuperKart.csv
+  train_file: data/train.csv
+  test_file: data/test.csv
+  target: Product_Store_Sales_Total
+  test_size: 0.2
+  drop_columns:
+    - Product_Id
+  dataset_repo_env: HF_DATASET_REPO_ID
+
+model:
+  artifact_file: artifacts/superkart_pipeline.joblib
+  metrics_file: artifacts/metrics.json
+  model_repo_env: HF_MODEL_REPO_ID
+  scoring: neg_root_mean_squared_error
+  cv_folds: 3
+  parameters:
+    regressor__n_estimators:
+      - 150
+      - 250
+    regressor__max_depth:
+      - 12
+      - 20
+      - null
+    regressor__min_samples_split:
+      - 2
+      - 5
+    regressor__min_samples_leaf:
+      - 1
+      - 2
+    regressor__max_features:
+      - sqrt
+      - 0.8
+
+deployment:
+  space_repo_env: HF_SPACE_REPO_ID
